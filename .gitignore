@@ -77,3 +77,8 @@ Thumbs.db
 
 # Editor-local settings (not part of the project)
 .vscode/
+
+# .NET test project outside Unity (Tools/CoreTests): keep the hand-written project, ignore its output
+!/Tools/CoreTests/CoreTests.csproj
+/Tools/CoreTests/[Bb]in/
+/Tools/CoreTests/[Oo]bj/

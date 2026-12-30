@@ -1,0 +1,25 @@
+name: core
+
+# ルール（PieceOfCake.Core）は Unity に依存しないため、EditMode テストを .NET だけで実行する。
+# Unity のライセンスや秘密情報は使わない。
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  core-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5.4.0
+        with:
+          dotnet-version: 8.0.x
+      - name: Run Unity-independent tests
+        run: dotnet test Tools/CoreTests/CoreTests.csproj --configuration Release --logger "console;verbosity=normal"

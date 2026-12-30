@@ -10,13 +10,26 @@
 ## 2. 実行方法
 
 - Unity：**Window ▸ General ▸ Test Runner ▸ EditMode ▸ Run All**
-- コマンドライン（CI 用）：
+- コマンドライン（Unity）：
 
 ```bat
 "C:\Program Files\Unity\Hub\Editor\6000.6.6f1\Editor\Unity.exe" -batchmode -nographics ^
   -projectPath "<プロジェクトのフォルダ>" ^
   -runTests -testPlatform EditMode -testResults results.xml -logFile -
 ```
+
+- Unity なし（.NET 8）：同じテストコードをリンク参照して実行します。
+
+```bash
+dotnet test Tools/CoreTests/CoreTests.csproj
+```
+
+### CI
+
+`.github/workflows/core.yml` が、PR と `main` への push のたびに上の「Unity なし」の方法で 53 件すべてを実行します。
+
+- テストが使う Unity の API は `JsonUtility.FromJson` と `Application.dataPath` の 2 つだけで、`Tools/CoreTests/UnityStubs` の代用品に置き換えています。このため、`JsonUtility` 自体の挙動は CI では確かめていません。
+- 表示・入力・UI（`PieceOfCake.Game` の `LevelJson` 以外）と Unity でのビルドは、CI の対象外です。
 
 ## 3. テスト一覧
 
@@ -28,7 +41,7 @@
 
 ### テスト件数の内訳（53 件）
 
-ソースを静的に数えた件数です。パラメータ化テストは、Test Runner でケースごとに 1 件として数えられます。
+パラメータ化テストは、ケースごとに 1 件として数えます。
 
 | ファイル | `[Test]` | `[TestCase]` | `[TestCaseSource]` の展開 | 計 |
 |---|---|---|---|---|
@@ -37,7 +50,7 @@
 | `LevelDataTests` | 6 | 5（不正 JSON） | 8（`MalformedMaps` の要素数＝不正マップ） | 19 |
 | **合計** | **24** | **21** | **8** | **53** |
 
-> この環境では Unity を実行できないため、上記は実行結果ではなくソースから数えた件数です。最新の実行結果（件数・所要時間）は Test Runner で確認してください。
+> 2026-12-30 に .NET 8（`Tools/CoreTests`）で実行し、53 件すべて成功しました。Unity の Test Runner での実行結果ではありません。
 
 ## 4. 補助クラス
 
