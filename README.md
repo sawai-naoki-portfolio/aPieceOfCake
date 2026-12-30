@@ -1,5 +1,7 @@
 # ピース・オブ・ケーキ（PIECE OF CAKE）
 
+[![core](https://github.com/sawai-naoki-portfolio/aPieceOfCake/actions/workflows/core.yml/badge.svg)](https://github.com/sawai-naoki-portfolio/aPieceOfCake/actions/workflows/core.yml)
+
 > 朝飯前？ とんでもない。
 
 > **ポートフォリオ作品**（[作品一覧へ](https://github.com/sawai-naoki-portfolio)）。設計資料（仕様書・定義書・設計書・UML・テスト仕様）は [`Docs/`](Docs/README.md) にあります。
@@ -42,5 +44,6 @@
 - `Assets/PieceOfCake/Scripts/Game` … 表示・入力・UI・音
 - `Assets/PieceOfCake/Scripts/Editor` … セットアップ用メニュー（Tools ▸ Piece of Cake）
 - `Assets/PieceOfCake/Tests/EditMode` … 自動テスト（全 5 ステージの ★3 クリアを含む 53 件。内訳は [テスト仕様](Docs/06_Testing.md)）
+- `Tools/CoreTests` … 同じ自動テストを Unity なしで実行する .NET プロジェクト（CI で使用）
 - `ArtSource/` … 3D モデルを生成する Blender スクリプト
 - `Docs/` … 仕様書・定義書・設計書・UML・運用手順・スクリーンショット（[一覧](Docs/README.md)）
